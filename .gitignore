@@ -1,0 +1,14 @@
+# Local configuration - contains machine-specific paths and project settings
+config.json
+
+# Private product profiles (keep company-specific knowledge out of the repo)
+profiles/*.md
+!profiles/template.md
+!profiles/example-atlas.md
+
+# Editor / OS noise
+.vs/
+.idea/
+*.user
+Thumbs.db
+.DS_Store
