@@ -46,6 +46,22 @@ function Assert-Equal {
     }
 }
 
+function Assert-SamePath {
+    param([string]$Expected, [string]$Actual, [string]$Because)
+    # Normalize so Windows 8.3 TEMP paths (e.g. RUNNER~1) match long forms.
+    function Get-CanonicalPath([string]$Path) {
+        if (Test-Path -LiteralPath $Path) {
+            return (Get-Item -LiteralPath $Path).FullName
+        }
+        return [System.IO.Path]::GetFullPath($Path)
+    }
+    $left = Get-CanonicalPath $Expected
+    $right = Get-CanonicalPath $Actual
+    if ($left -ne $right) {
+        throw "expected path '$left' but got '$right'. $Because"
+    }
+}
+
 function Assert-True {
     param($Condition, [string]$Because)
     if (-not $Condition) { throw "expected true. $Because" }
@@ -147,7 +163,7 @@ try {
     Describe "repo and kind resolution" {
         It "resolves a relative solution against the repo path" {
             $repo = Get-StartStoryRepoConfig -RepoName "Atlas-Api" -ConfigPath $configPath
-            Assert-Equal (Join-Path $dotnetRepo "Atlas.Api.sln") $repo.solution
+            Assert-SamePath (Join-Path $dotnetRepo "Atlas.Api.sln") $repo.solution
             Assert-Equal "dotnet" $repo.kind
             Assert-True $repo.configured
         }
@@ -174,7 +190,7 @@ try {
                 $repo = Get-StartStoryRepoConfig -RepoName "Not-In-Config" -ConfigPath $configPath
                 Assert-Equal $false $repo.configured
                 Assert-Equal "dotnet" $repo.kind
-                Assert-Equal (Join-Path $loneRepo "Lone.sln") $repo.solution
+                Assert-SamePath (Join-Path $loneRepo "Lone.sln") $repo.solution
             }
             finally { Pop-Location }
         }
