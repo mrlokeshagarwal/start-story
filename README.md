@@ -11,6 +11,8 @@ not generate application code** — the coding agent does that, following
 
 It **never merges, never auto-approves, and never runs** `git add .`.
 
+[![Tests](https://github.com/mrlokeshagarwal/start-story/actions/workflows/tests.yml/badge.svg)](https://github.com/mrlokeshagarwal/start-story/actions/workflows/tests.yml)
+
 ```
 /start-story 1234
 ```

@@ -29,6 +29,7 @@ I redesigned it around three layers:
 
 Manual repositories now return:
 
+status: manual-review-required
 passed: false
 requiresManualReview: true
 
